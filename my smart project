@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEURAL AI | التعلم العميق</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+
+ --blue:#59a6ff;
+
+ --purple:#a77bff;
+
+ --bg:#070914;
+
+ --text:#f5f5ff;
+
+ --muted:#a5adc5;
+
+}
+
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body {
+
+ font-family:'Cairo',sans-serif;
+
+ background:var(--bg);
+
+ color:var(--text);
+
+ overflow-x:hidden;
+
+}
+
+#particles {
+
+ position:fixed;
+
+ inset:0;
+
+ width:100%;
+
+ height:100%;
+
+ z-index:-1;
+
+ pointer-events:none;
+
+}
+
+body:before {
+
+ content:"";
+
+ position:fixed;
+
+ width:600px;height:600px;
+
+ background:#5335bd;
+
+ filter:blur(180px);
+
+ opacity:.16;
+
+ top:-250px;left:-200px;
+
+ z-index:-2;
+
+}
+
+body:after {
+
+ content:"";
+
+ position:fixed;
+
+ width:500px;height:500px;
+
+ background:#087ec8;
+
+ filter:blur(180px);
+
+ opacity:.13;
+
+ bottom:-200px;right:-150px;
+
+ z-index:-2;
+
+}
+
+header {
+
+ position:fixed;
+
+ top:0;left:0;width:100%;
+
+ padding:15px 7%;
+
+ display:flex;
+
+ align-items:center;
+
+ justify-content:space-between;
+
+ background:rgba(7,9,20,.78);
+
+ backdrop-filter:blur(18px);
+
+ border-bottom:1px solid #ffffff12;
+
+ z-index:100;
+
+}
+
+.logo {
+
+ font-size:23px;
+
+ font-weight:900;
+
+ letter-spacing:1px;
+
+ direction:ltr;
+
+}
+
+.logo span {color:var(--blue)}
+
+nav {
+
+ display:flex;
+
+ gap:24px;
+
+}
+
+nav a {
+
+ color:#c5cce0;
+
+ text-decoration:none;
+
+ font-size:13px;
+
+ transition:.3s;
+
+}
+
+nav a:hover {color:var(--blue)}
+
+.hero {
+
+ min-height:100vh;
+
+ display:grid;
+
+ grid-template-columns:1.1fr .9fr;
+
+ align-items:center;
+
+ padding:150px 9% 90px;
+
+ gap:35px;
+
+}
+
+.small-title {
+
+ color:var(--blue);
+
+ font-size:13px;
+
+ font-weight:700;
+
+ letter-spacing:2px;
+
+ margin-bottom:20px;
+
+}
+
+.hero h1 {
+
+ font-size:clamp(42px,6vw,75px);
+
+ line-height:1.35;
+
+ font-weight:900;
+
+}
+
+.gradient {
+
+ background:linear-gradient(100deg,#62b5ff,#a77bff,#e18bff);
+background-clip: text;
+ -webkit-background-clip:text;
+
+ color:transparent;
+
+}
+
+.hero p {
+
+ color:var(--muted);
+
+ line-height:2.2;
+
+ max-width:590px;
+
+ margin:20px 0 30px;
+
+ font-size:16px;
+
+}
+
+.btn {
+
+ display:inline-block;
+
+ padding:13px 29px;
+
+ border-radius:9px;
+
+ background:linear-gradient(100deg,#397df5,#9258e9);
+
+ color:white;
+
+ text-decoration:none;
+
+ font-weight:700;
+
+ box-shadow:0 0 25px #5b81ff35;
+
+ transition:.3s;
+
+}
+
+.btn:hover {
+
+ transform:translateY(-5px);
+
+ box-shadow:0 10px 35px #5b81ff65;
+
+}
+
+.hero-art {
+
+ position:relative;
+
+ display:flex;
+
+ justify-content:center;
+
+ align-items:center;
+
+ min-height:390px;
+
+}
+
+.orbit {
+
+ width:300px;height:300px;
+
+ border:1px solid #7a8fff55;
+
+ border-radius:50%;
+
+ position:absolute;
+
+ animation:spin 18s linear infinite;
+
+}
+
+.orbit:before,.orbit:after {
+
+ content:"";
+
+ position:absolute;
+
+ width:13px;height:13px;
+
+ background:#68baff;
+
+ border-radius:50%;
+
+ box-shadow:0 0 25px #68baff;
+
+}
+
+.orbit:before {top:45px;right:35px}
+
+.orbit:after {bottom:25px;left:65px;background:#bd85ff;box-shadow:0 0 25px #bd85ff}
+
+.orbit.two {
+
+ width:220px;height:220px;
+
+ border-style:dashed;
+
+ animation:spin 12s linear infinite reverse;
+
+}
+
+.center-ai {
+
+ width:130px;height:130px;
+
+ display:flex;
+
+ align-items:center;
+
+ justify-content:center;
+
+ flex-direction:column;
+
+ border-radius:30px;
+
+ background:linear-gradient(145deg,#1d3975,#492c80);
+
+ border:1px solid #8ab4ff;
+
+ box-shadow:0 0 65px #477fff55;
+
+ animation:pulse 3s infinite;
+
+}
+
+.center-ai strong {font-size:40px;color:#a8caff}
+
+.center-ai span {font-size:12px;letter-spacing:3px}
+
+@keyframes spin {to{transform:rotate(360deg)}}
+
+@keyframes pulse {
+
+ 50%{box-shadow:0 0 90px #845eff85}
+
+}
+
+section {padding:100px 9%}
+
+.section-head {margin-bottom:40px}
+
+.section-head h2 {
+
+ font-size:35px;
+
+ margin:12px 0;
+
+}
+
+.section-head p {
+
+ color:var(--muted);
+
+ line-height:2;
+
+ max-width:780px;
+
+}
+
+.line {
+
+ width:65px;height:4px;
+
+ border-radius:5px;
+
+ background:linear-gradient(90deg,var(--blue),var(--purple));
+
+ margin-top:17px;
+
+}
+
+.glass {
+
+ background:linear-gradient(135deg,#151b33c9,#101326b8);
+
+ border:1px solid #ffffff17;
+
+ border-radius:18px;
+
+ padding:28px;
+
+ backdrop-filter:blur(12px);
+
+ transition:.35s;
+
+}
+
+.glass:hover {
+
+ transform:translateY(-7px);
+
+ border-color:#719dff88;
+
+ box-shadow:0 15px 40px #477fff15;
+
+}
+
+.cards {
+
+ display:grid;
+
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+ gap:20px;
+
+}
+
+.icon {
+
+ font-size:32px;
+
+ margin-bottom:17px;
+
+}
+
+.glass h3 {
+
+ color:#91b9ff;
+
+ font-size:20px;
+
+ margin-bottom:12px;
+
+}
+
+.glass p {
+
+ color:var(--muted);
+
+ line-height:2;
+
+ font-size:14px;
+
+}
+
+.dark-section {
+
+ background:linear-gradient(180deg,#0c1022,#11152b,#0b1020);
+
+ border-top:1px solid #ffffff0d;
+
+ border-bottom:1px solid #ffffff0d;
+
+}
+
+.definition {
+
+ display:grid;
+
+ grid-template-columns:1fr 1fr;
+
+ gap:25px;
+
+ align-items:stretch;
+
+}
+
+.definition .glass {height:100%}
+
+.highlight {
+
+ color:#a78aff;
+
+ font-weight:800;
+
+}
+
+.steps {
+
+ display:flex;
+
+ flex-wrap:wrap;
+
+ justify-content:center;
+
+ align-items:center;
+
+ gap:15px;
+
+ margin:35px 0;
+
+}
+
+.step {
+
+ text-align:center;
+
+ padding:25px 18px;
+
+ min-width:150px;
+
+ background:#151d3a;
+
+ border:1px solid #638aff65;
+
+ border-radius:15px;
+
+ box-shadow:0 0 25px #497bff12;
+
+}
+
+.step b {
+
+ display:block;
+
+ color:#8db8ff;
+
+ font-size:18px;
+
+ margin-bottom:8px;
+
+}
+
+.step span {font-size:13px;color:var(--muted)}
+
+.arrow {font-size:25px;color:#9d83ff}
+
+.note {
+
+ margin-top:25px;
+
+ padding:20px;
+
+ border-right:3px solid var(--purple);
+
+ background:#ffffff08;
+
+ color:#c4cce0;
+
+ line-height:2;
+
+ border-radius:8px;
+
+}
+
+.training {
+
+ display:grid;
+
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+
+ gap:20px;
+
+}
+
+.training .glass {text-align:center;padding:35px 20px}
+
+.training .icon {font-size:48px}
+
+.number {
+
+ font-size:30px;
+
+ font-weight:900;
+
+ color:#8eb6ff;
+
+ margin-bottom:10px;
+
+}
+
+.model {
+
+ text-align:center;
+
+ padding:65px 25px;
+
+ border-radius:25px;
+
+ background:
+
+ radial-gradient(circle at 50% 0%,#593da65c,transparent 65%),
+
+ linear-gradient(135deg,#111a36,#111025);
+
+ border:1px solid #8978ff44;
+
+ box-shadow:0 0 55px #7050db12;
+
+}
+
+.model h2 {font-size:35px;margin-bottom:15px}
+
+.model p {color:var(--muted);line-height:2;max-width:650px;margin:0 auto 30px}
+
+.conclusion {
+
+ max-width:850px;
+
+ color:#b9c2d8;
+
+ font-size:16px;
+
+ line-height:2.5;
+
+}
+
+footer {
+
+ padding:40px 8%;
+
+ text-align:center;
+
+ border-top:1px solid #ffffff12;
+
+ color:#8994ad;
+
+ font-size:13px;
+
+}
+
+footer strong {color:#83b5ff}
+
+.reveal {
+
+ opacity:0;
+
+ transform:translateY(35px);
+
+ transition:opacity .8s ease,transform .8s ease;
+
+}
+
+.reveal.show {
+
+ opacity:1;
+
+ transform:translateY(0);
+
+}
+
+@media(max-width:850px) {
+
+ .hero {grid-template-columns:1fr;text-align:center;padding-top:150px}
+
+ .hero p {margin:20px auto 30px}
+
+ .hero-art {min-height:340px}
+
+ .definition {grid-template-columns:1fr}
+
+ nav {gap:10px}
+
+ nav a {font-size:11px}
+
+ header {padding:15px 4%}
+
+ .logo {font-size:17px}
+
+}
+
+@media(max-width:480px) {
+
+ nav a {font-size:9px}
+
+ .hero-art {transform:scale(.85)}
+
+ section {padding:75px 6%}
+
+ .section-head h2 {font-size:27px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+
+ <div class="logo">NEURAL <span>AI.</span></div>
+
+ <nav>
+
+  <a href="#about">الرئيسية</a>
+
+  <a href="#deep">التعلم العميق</a>
+
+  <a href="#network">الشبكات العصبية</a>
+
+  <a href="#project">مشروعنا</a>
+
+ </nav>
+
+</header>
+
+<!-- الصفحة الرئيسية -->
+
+<div class="hero">
+
+ <div>
+
+  <div class="small-title">مشروع الذكاء الاصطناعي | AI PROJECT</div>
+
+  <h1>
+
+   اكتشف عالم
+
+   <span class="gradient">التعلم العميق</span>
+
+   <br>
+
+   ومستقبل التكنولوجيا
+
+  </h1>
+
+  <p>
+
+   رحلة داخل عالم الذكاء الاصطناعي، نتعرف فيها على
+
+   التعلم العميق والشبكات العصبية، وكيف تستطيع الآلات
+
+   التعلم من البيانات والتعرف على الأشياء من حولنا.
+
+  </p>
+
+  <a href="#about" class="btn">اكتشف مشروعنا ←</a>
+
+ </div>
+
+ <div class="hero-art">
+
+  <div class="orbit"></div>
+
+  <div class="orbit two"></div>
+
+  <div class="center-ai">
+
+   <strong>AI</strong>
+
+   <span>INTELLIGENCE</span>
+
+  </div>
+
+ </div>
+
+</div>
+
+<!-- المقدمة -->
+
+<section id="about">
+
+ <div class="section-head reveal">
+
+  <div class="small-title">01 — المقدمة</div>
+
+  <h2>ما هو الذكاء الاصطناعي؟</h2>
+
+  <div class="line"></div>
+
+  <p>
+
+   أصبح الذكاء الاصطناعي من أهم التقنيات الحديثة،
+
+   حيث يساعد أجهزة الكمبيوتر على تنفيذ مهام تحتاج
+
+   إلى التفكير والتحليل والتعلم. ومن أهم فروعه
+
+   التعلم الآلي والتعلم العميق.
+
+  </p>
+
+ </div>
+
+ <div class="cards">
+
+  <div class="glass reveal">
+
+   <div class="icon">🤖</div>
+
+   <h3>الذكاء الاصطناعي</h3>
+
+   <p>Artificial Intelligence</p>
+
+   <p>تقنية تهدف إلى جعل الأجهزة قادرة على أداء مهام ذكية مثل التحليل والتعرف واتخاذ القرارات.</p>
+
+  </div>
+
+  <div class="glass reveal">
+
+   <div class="icon">💡</div>
+
+   <h3>التعلم الآلي</h3>
+
+   <p>Machine Learning</p>
+
+   <p>فرع من الذكاء الاصطناعي يسمح للأجهزة بالتعلم من البيانات وتحسين نتائجها.</p>
+
+  </div>
+
+  <div class="glass reveal">
+
+   <div class="icon">🧠</div>
+
+   <h3>التعلم العميق</h3>
+
+   <p>Deep Learning</p>
+
+   <p>نوع متقدم من التعلم الآلي يعتمد على الشبكات العصبية متعددة الطبقات للتعرف على الأنماط.</p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- التعلم العميق -->
+
+<section class="dark-section" id="deep">
+
+ <div class="section-head reveal">
+
+  <div class="small-title">02 — DEEP LEARNING</div>
+
+  <h2>التعلم العميق (Deep Learning)</h2>
+
+  <div class="line"></div>
+
+ </div>
+
+ <div class="definition">
+
+  <div class="glass reveal">
+
+   <h3>مفهوم التعلم العميق</h3>
+
+   <p>
+
+    التعلم العميق هو أحد فروع الذكاء الاصطناعي،
+
+    ويعتمد على نماذج رياضية تسمى الشبكات العصبية
+
+    الاصطناعية. تستطيع هذه النماذج تحليل كميات من
+
+    البيانات واكتشاف العلاقات والأنماط الموجودة فيها.
+
+   </p>
+
+  </div>
+
+  <div class="glass reveal">
+
+   <h3>كيف يعمل؟</h3>
+
+   <p>
+
+    يحصل النموذج على بيانات وأمثلة، ثم يبدأ في
+
+    تحليلها واستخراج الخصائص منها. ومع التدريب
+
+    المتكرر وتعديل الأوزان الداخلية، يستطيع النموذج
+
+    تحسين قدرته على التعرف على أمثلة جديدة.
+
+   </p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- الشبكات العصبية -->
+
+<section id="network">
+
+ <div class="section-head reveal">
+
+  <div class="small-title">03 — NEURAL NETWORKS</div>
+
+  <h2>الشبكات العصبية الاصطناعية</h2>
+
+  <div class="line"></div>
+
+  <p>
+
+   الشبكات العصبية هي أنظمة حاسوبية مستوحاة من
+
+   طريقة عمل الخلايا العصبية في الدماغ البشري.
+
+   تتكون من مجموعة من الطبقات التي تتبادل المعلومات
+
+   لمعالجة البيانات والوصول إلى نتيجة.
+
+  </p>
+
+ </div>
+
+ <div class="steps reveal">
+
+  <div class="step">
+
+   <b>Input Layer</b>
+
+   <span>طبقة الإدخال</span>
+
+  </div>
+
+  <div class="arrow">←</div>
+
+  <div class="step">
+
+   <b>Hidden Layers</b>
+
+   <span>الطبقات المخفية</span>
+
+  </div>
+
+  <div class="arrow">←</div>
+
+  <div class="step">
+
+   <b>Output Layer</b>
+
+   <span>طبقة الإخراج</span>
+
+  </div>
+
+ </div>
+
+ <div class="note reveal">
+
+  <strong>كيف تتم العملية؟</strong>
+
+  تبدأ الشبكة باستقبال البيانات، ثم تمررها خلال
+
+  الطبقات المخفية لاكتشاف الخصائص والأنماط،
+
+  وفي النهاية تنتج نتيجة مثل تحديد نوع الصورة.
+
+ </div>
+
+</section>
+
+<!-- التطبيق العملي -->
+
+<section class="dark-section" id="project">
+
+ <div class="section-head reveal">
+
+  <div class="small-title">04 — PRACTICAL EXPERIENCE</div>
+
+  <h2>تجربتنا العملية</h2>
+
+  <div class="line"></div>
+
+  <p>
+
+   قمنا بتنفيذ تجربة عملية باستخدام أحد نماذج جوجل
+
+   للتعلم الآلي، حيث دربنا نموذجًا على مجموعة من
+
+   الصور لأشكال وأشياء مختلفة، حتى يتعلم كيفية
+
+   التعرف عليها والتمييز بينها.
+
+  </p>
+
+ </div>
+
+ <div class="training">
+
+  <div class="glass reveal">
+
+   <div class="icon">📄</div>
+
+   <h3>التعرف على الورق</h3>
+
+   <p>تدريب النموذج على صور الورق ليتعلم خصائصها.</p>
+
+  </div>
+
+  <div class="glass reveal">
+
+   <div class="icon">📱</div>
+
+   <h3>التعرف على الهاتف</h3>
+
+   <p>استخدام صور الهواتف لتعليم النموذج شكلها وخصائصها.</p>
+
+  </div>
+
+  <div class="glass reveal">
+
+   <div class="icon">⚙️</div>
+
+   <h3>تدريب النموذج</h3>
+
+   <p>إدخال أمثلة متعددة ومساعدة النموذج على التعلم من البيانات.</p>
+
+  </div>
+
+  <div class="glass reveal">
+
+   <div class="icon">🎯</div>
+
+   <h3>اختبار النتائج</h3>
+
+   <p>اختبار قدرة النموذج على التعرف على الأشياء التي تدرب عليها.</p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- رابط النموذج -->
+
+<section>
+
+ <div class="model reveal">
+
+  <div class="small-title">05 — LIVE MODEL</div>
+
+  <h2>جرّب نموذجنا الذكي</h2>
+
+  <p>
+
+   بعد الانتهاء من تدريب النموذج، أصبح بإمكاننا
+
+   تجربة ما تعلمه من خلال النموذج الذي أنشأناه.
+
+   اضغط على الزر لمشاهدة تجربتنا العملية.
+
+  </p>
+
+  <!-- استبدلوا الرابط التالي برابط نموذجكم -->
+ <a href="https://teachablemachine.withgoogle.com/models/QzqhtemSl/"
+
+target="_blank" class="btn">
+
+افتح النموذج الخاص بنا ↗
+
+</a>  
+
+ </div>
+
+</section>
+
+<!-- الخاتمة -->
+
+<section>
+
+ <div class="section-head reveal">
+
+  <div class="small-title">06 — الخاتمة</div>
+
+  <h2>ماذا تعلمنا من المشروع؟</h2>
+
+  <div class="line"></div>
+
+ </div>
+
+ <p class="conclusion reveal">
+
+  في نهاية هذا المشروع، تعرفنا على مفهوم التعلم
+
+  العميق والشبكات العصبية الاصطناعية، وفهمنا كيف
+
+  يمكن تدريب الأجهزة على التعرف على الصور والأشياء
+
+  باستخدام البيانات والأمثلة. كما اكتسبنا خبرة عملية
+
+  في إنشاء نموذج ذكاء اصطناعي واختباره.
+
+  وتعلمنا أن الذكاء الاصطناعي يمثل خطوة مهمة نحو
+
+  مستقبل أكثر تطورًا في عالم التكنولوجيا.
+
+ </p>
+
+</section>
+
+<footer>
+
+ <div class="logo">jana <span>hazem.</span></div>
+
+ <br>
+
+ مشروع التعلم العميق والشبكات العصبية
+
+ <br><br>
+
+ <strong>مع تمنياتي لي ولكم بالتوفيق</strong>
+
+ <br><br>
+
+
+</footer>
+
+<script>
+
+// خلفية الشبكة العصبية المتحركة
+
+const canvas = document.getElementById("particles");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+
+ canvas.width = window.innerWidth;
+
+ canvas.height = window.innerHeight;
+
+}
+
+window.addEventListener("resize",resize);
+
+resize();
+
+for(let i=0;i<75;i++){
+
+ particles.push({
+
+  x:Math.random()*canvas.width,
+
+  y:Math.random()*canvas.height,
+
+  vx:(Math.random()-.5)*.5,
+
+  vy:(Math.random()-.5)*.5,
+
+  r:Math.random()*2+1
+
+ });
+
+}
+
+function animate(){
+
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach((p,i)=>{
+
+  p.x+=p.vx;
+
+  p.y+=p.vy;
+
+  if(p.x<0 || p.x>canvas.width) p.vx*=-1;
+
+  if(p.y<0 || p.y>canvas.height) p.vy*=-1;
+
+  ctx.beginPath();
+
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+  ctx.fillStyle="#82aaff";
+
+  ctx.fill();
+
+  for(let j=i+1;j<particles.length;j++){
+
+   let q=particles[j];
+
+   let dx=p.x-q.x;
+
+   let dy=p.y-q.y;
+
+   let distance=Math.sqrt(dx*dx+dy*dy);
+
+   if(distance<125){
+
+    ctx.beginPath();
+
+    ctx.moveTo(p.x,p.y);
+
+    ctx.lineTo(q.x,q.y);
+
+    ctx.strokeStyle=`rgba(105,145,255,${1-distance/125})`;
+
+    ctx.lineWidth=.7;
+
+    ctx.stroke();
+
+   }
+
+  }
+
+ });
+
+ requestAnimationFrame(animate);
+
+}
+
+animate();
+
+// ظهور الأقسام عند النزول
+
+const observer = new IntersectionObserver(entries=>{
+
+ entries.forEach(entry=>{
+
+  if(entry.isIntersecting){
+
+   entry.target.classList.add("show");
+
+  }
+
+ });
+
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+
+ observer.observe(el);
+
+});
+
+</script>
+
+</body>
+
+</html>m
